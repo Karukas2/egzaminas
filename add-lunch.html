@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pridėti dienos pietų patiekalą</title>
+    <meta
+      name="description"
+      content="Pridėti naują dienos pietų patiekalą ir išsaugoti duomenų bazėje."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Patiekalo įvedimas</h1>
+        <p class="tag">Dienos pietūs</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h2>Pridėkite naują dienos pietų patiekalą</h2>
+        <p>
+          Užpildykite formą žemiau ir pateikite, kad patiekalas būtų saugomas
+          duomenų bazėje.
+        </p>
+      </section>
+
+      <section class="nutrition">
+        <form id="lunchForm" novalidate>
+          <div class="form-group">
+            <label for="name">Patiekalo pavadinimas</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              placeholder="Pvz. Vištienos salotos"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Aprašymas</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="4"
+              placeholder="Pvz. Vištienos krūtinėlė su šviežiomis daržovėmis"
+            ></textarea>
+          </div>
+
+          <div class="grid-row">
+            <div class="form-group">
+              <label for="calories">Kalorijos</label>
+              <input
+                id="calories"
+                name="calories"
+                type="number"
+                required
+                min="1"
+                placeholder="Pvz. 520"
+              />
+            </div>
+            <div class="form-group">
+              <label for="protein">Baltymai (g)</label>
+              <input
+                id="protein"
+                name="protein"
+                type="number"
+                required
+                min="0"
+                step="0.1"
+                placeholder="Pvz. 38"
+              />
+            </div>
+          </div>
+
+          <div class="grid-row">
+            <div class="form-group">
+              <label for="carbs">Angliavandeniai (g)</label>
+              <input
+                id="carbs"
+                name="carbs"
+                type="number"
+                required
+                min="0"
+                step="0.1"
+                placeholder="Pvz. 46"
+              />
+            </div>
+            <div class="form-group">
+              <label for="fat">Riebalai (g)</label>
+              <input
+                id="fat"
+                name="fat"
+                type="number"
+                required
+                min="0"
+                step="0.1"
+                placeholder="Pvz. 18"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lunchDate">Patiekalo data</label>
+            <input id="lunchDate" name="lunchDate" type="date" />
+          </div>
+
+          <div id="formErrors" class="error"></div>
+          <div id="formSuccess" class="success"></div>
+
+          <button class="btn" type="submit">Išsaugoti patiekalą</button>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <p>© 2026 Patiekalu API</p>
+      </footer>
+    </main>
+
+    <script src="add-lunch.js"></script>
+  </body>
+</html>

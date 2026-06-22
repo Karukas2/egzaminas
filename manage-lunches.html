@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Patiekalų valdymas</title>
+    <meta
+      name="description"
+      content="Valdykite dienos pietų patiekalus: redaguokite arba trinkite juos duomenų bazėje."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Dienos pietų valdymas</h1>
+        <p class="tag">Redaguokite ir trinkite patiekalus</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h2>Valgiaraščio valdymas</h2>
+        <p>
+          Peržiūrėkite visus patiekalus, atnaujinkite jų duomenis arba
+          pašalinkite nereikalingus įrašus.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="index.html">Pradžia</a>
+          <a class="btn ghost" href="add-lunch.html">Pridėti naują patiekalą</a>
+        </div>
+      </section>
+
+      <section class="management">
+        <div id="listMessage" class="result"></div>
+        <div class="table-wrapper">
+          <table id="lunchesTable">
+            <thead>
+              <tr>
+                <th>Pavadinimas</th>
+                <th>Data</th>
+                <th>Kcal</th>
+                <th>Baltymai</th>
+                <th>Angliavandeniai</th>
+                <th>Riebalai</th>
+                <th>Veiksmai</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <section id="editSection" class="edit-section hidden">
+          <h3>Redaguoti patiekalą</h3>
+          <form id="editForm">
+            <div class="form-group">
+              <label for="editName">Pavadinimas</label>
+              <input id="editName" name="name" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="editDescription">Aprašymas</label>
+              <textarea
+                id="editDescription"
+                name="description"
+                rows="3"
+              ></textarea>
+            </div>
+            <div class="grid-row">
+              <div class="form-group">
+                <label for="editCalories">Kalorijos</label>
+                <input
+                  id="editCalories"
+                  name="calories"
+                  type="number"
+                  min="1"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="editProtein">Baltymai</label>
+                <input
+                  id="editProtein"
+                  name="protein"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grid-row">
+              <div class="form-group">
+                <label for="editCarbs">Angliavandeniai</label>
+                <input
+                  id="editCarbs"
+                  name="carbs"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="editFat">Riebalai</label>
+                <input
+                  id="editFat"
+                  name="fat"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="editDate">Data</label>
+              <input id="editDate" name="lunch_date" type="date" required />
+            </div>
+            <div id="editErrors" class="error"></div>
+            <div id="editSuccess" class="success"></div>
+            <div class="button-row">
+              <button class="btn" type="submit">Išsaugoti pakeitimus</button>
+              <button class="btn ghost" type="button" id="cancelEdit">
+                Atšaukti
+              </button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <p>© 2026 Patiekalu API</p>
+      </footer>
+    </main>
+
+    <script src="manage-lunches.js"></script>
+  </body>
+</html>

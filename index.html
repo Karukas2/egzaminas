@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Patiekalu API</title>
+    <meta name="description" content="Bandymas — maisto nutricijos API." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Patiekalu API</h1>
+        <p class="tag">Maistai</p>
+        <div class="user-info">
+          <span id="userGreeting"></span>
+          <button id="logoutBtn" class="btn ghost" style="display: none">
+            Atsijungti
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- SPA Views -->
+      <section id="view-home" class="view">
+        <section class="hero">
+          <h2>Maisto energijos ir makro skaičiuoklė</h2>
+          <p>
+            Naudokite API League <strong>estimate-nutrients</strong> užklausą su
+            savo maisto aprašymu.
+          </p>
+          <div class="cta-row">
+            <a class="btn" href="#" data-view="add"
+              >Pridėti dienos pietų patiekalą</a
+            >
+            <a class="btn ghost" href="#" data-view="manage"
+              >Valdyti patiekalus</a
+            >
+            <a class="btn ghost" href="#" data-view="register">Registruotis</a>
+            <a class="btn ghost" href="#" data-view="login">Prisijungti</a>
+          </div>
+        </section>
+
+        <section class="nutrition">
+          <h3>Įveskite maistą ir gaukite maistingumą</h3>
+          <form id="nutritionForm">
+            <label for="foodInput">Maisto aprašymas</label>
+            <textarea
+              id="foodInput"
+              rows="4"
+              placeholder="Pvz. 1 avokadas, 2 kiaušiniai, 1 bananas"
+            ></textarea>
+
+            <label for="apiKey">API raktas</label>
+            <input
+              id="apiKey"
+              type="text"
+              placeholder="Įklijuokite savo API raktą"
+            />
+
+            <button class="btn" type="submit">Apskaičiuoti</button>
+          </form>
+
+          <div id="nutritionResult" class="result"></div>
+        </section>
+      </section>
+
+      <section id="view-add" class="view hidden">
+        <h3>Pridėti naują dienos pietų patiekalą</h3>
+        <form id="lunchForm" novalidate>
+          <div class="form-group">
+            <label for="name">Patiekalo pavadinimas</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              placeholder="Pvz. Vištienos salotos"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Aprašymas</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="4"
+              placeholder="Pvz. Vištienos krūtinėlė su šviežiomis daržovėmis"
+            ></textarea>
+          </div>
+
+          <div class="grid-row">
+            <div class="form-group">
+              <label for="calories">Kalorijos</label>
+              <input
+                id="calories"
+                name="calories"
+                type="number"
+                required
+                min="1"
+                placeholder="Pvz. 520"
+              />
+            </div>
+            <div class="form-group">
+              <label for="protein">Baltymai (g)</label>
+              <input
+                id="protein"
+                name="protein"
+                type="number"
+                required
+                min="0"
+                step="0.1"
+                placeholder="Pvz. 38"
+              />
+            </div>
+          </div>
+
+          <div class="grid-row">
+            <div class="form-group">
+              <label for="carbs">Angliavandeniai (g)</label>
+              <input
+                id="carbs"
+                name="carbs"
+                type="number"
+                required
+                min="0"
+                step="0.1"
+                placeholder="Pvz. 46"
+              />
+            </div>
+            <div class="form-group">
+              <label for="fat">Riebalai (g)</label>
+              <input
+                id="fat"
+                name="fat"
+                type="number"
+                required
+                min="0"
+                step="0.1"
+                placeholder="Pvz. 18"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lunchDate">Patiekalo data</label>
+            <input id="lunchDate" name="lunchDate" type="date" />
+          </div>
+
+          <div id="formErrors" class="error"></div>
+          <div id="formSuccess" class="success"></div>
+
+          <button class="btn" type="submit">Išsaugoti patiekalą</button>
+        </form>
+      </section>
+
+      <section id="view-manage" class="view hidden">
+        <h3>Valgiaraščio valdymas</h3>
+        <div id="listMessage" class="result"></div>
+        <div class="table-wrapper">
+          <table id="lunchesTable">
+            <thead>
+              <tr>
+                <th>Pavadinimas</th>
+                <th>Data</th>
+                <th>Kcal</th>
+                <th>Baltymai</th>
+                <th>Angliavandeniai</th>
+                <th>Riebalai</th>
+                <th>Veiksmai</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <section id="editSection" class="edit-section hidden">
+          <h4>Redaguoti patiekalą</h4>
+          <form id="editForm">
+            <div class="form-group">
+              <label for="editName">Pavadinimas</label>
+              <input id="editName" name="name" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="editDescription">Aprašymas</label>
+              <textarea
+                id="editDescription"
+                name="description"
+                rows="3"
+              ></textarea>
+            </div>
+            <div class="grid-row">
+              <div class="form-group">
+                <label for="editCalories">Kalorijos</label>
+                <input
+                  id="editCalories"
+                  name="calories"
+                  type="number"
+                  min="1"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="editProtein">Baltymai</label>
+                <input
+                  id="editProtein"
+                  name="protein"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grid-row">
+              <div class="form-group">
+                <label for="editCarbs">Angliavandeniai</label>
+                <input
+                  id="editCarbs"
+                  name="carbs"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="editFat">Riebalai</label>
+                <input
+                  id="editFat"
+                  name="fat"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="editDate">Data</label>
+              <input id="editDate" name="lunch_date" type="date" required />
+            </div>
+            <div id="editErrors" class="error"></div>
+            <div id="editSuccess" class="success"></div>
+            <div class="button-row">
+              <button class="btn" type="submit">Išsaugoti pakeitimus</button>
+              <button class="btn ghost" type="button" id="cancelEdit">
+                Atšaukti
+              </button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <section id="view-register" class="view hidden">
+        <h3>Registracija</h3>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="username">Vartotojo vardas</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              required
+              placeholder="Pvz. karolis123"
+            />
+          </div>
+          <div class="form-group">
+            <label for="email">El. paštas</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              placeholder="Pvz. abc@example.com"
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Slaptažodis</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              placeholder="Įveskite slaptažodį"
+            />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Pakartokite slaptažodį</label>
+            <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
+              required
+              placeholder="Pakartokite slaptažodį"
+            />
+          </div>
+          <div id="formErrors" class="error"></div>
+          <div id="formSuccess" class="success"></div>
+          <button class="btn" type="submit">Registruotis</button>
+        </form>
+      </section>
+
+      <section id="view-login" class="view hidden">
+        <h3>Prisijungimas</h3>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginIdentifier">Vartotojas arba el. paštas</label>
+            <input
+              id="loginIdentifier"
+              name="identifier"
+              type="text"
+              required
+              placeholder="Vartotojas arba el. paštas"
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Slaptažodis</label>
+            <input
+              id="loginPassword"
+              name="password"
+              type="password"
+              required
+              placeholder="Slaptažodis"
+            />
+          </div>
+          <div id="loginErrors" class="error"></div>
+          <div id="loginSuccess" class="success"></div>
+          <button class="btn" type="submit">Prisijungti</button>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <p>© 2026 Patiekalu API</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="add-lunch.js"></script>
+    <script src="manage-lunches.js"></script>
+    <script src="register.js"></script>
+    <script src="login.js"></script>
+    <script src="spa.js"></script>
+  </body>
+</html>

@@ -1,0 +1,236 @@
+:root {
+  --bg: #0f1724;
+  --card: #0b1220;
+  --accent: #4f46e5;
+  --muted: #94a3b8;
+  --text: #e6eef8;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family:
+    Inter,
+    system-ui,
+    Segoe UI,
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+}
+body {
+  background: linear-gradient(180deg, #071029 0%, #07121a 100%);
+  color: var(--text);
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px;
+}
+.site-header {
+  padding: 28px 0;
+}
+.site-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+.tag {
+  color: var(--muted);
+  margin-top: 6px;
+}
+.user-info {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.user-info #userGreeting {
+  font-weight: 600;
+}
+.hero {
+  padding: 36px 0;
+}
+.hero h2 {
+  font-size: 34px;
+  margin: 0 0 8px;
+}
+.hero p {
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.cta-row .btn {
+  display: inline-block;
+  padding: 12px 18px;
+  margin-right: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.btn {
+  background: var(--accent);
+  color: white;
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.features {
+  display: flex;
+  gap: 18px;
+  margin-top: 28px;
+}
+.feature {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 18px;
+  border-radius: 10px;
+  flex: 1;
+}
+.about {
+  margin-top: 28px;
+  color: var(--muted);
+}
+.footer {
+  margin-top: 36px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.nutrition,
+.auth {
+  margin-top: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.auth h3 {
+  margin-top: 0;
+}
+.nutrition label,
+.auth label {
+  display: block;
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+.nutrition textarea,
+.nutrition input,
+.auth textarea,
+.auth input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-top: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font: inherit;
+}
+.nutrition textarea,
+.auth textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.form-group {
+  margin-bottom: 18px;
+}
+.grid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.success {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.15);
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+.nutrition .result {
+  margin-top: 20px;
+  color: var(--text);
+}
+.result-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 18px;
+  border-radius: 14px;
+}
+.result-card h4 {
+  margin-top: 0;
+}
+.result-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.result-card li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.result-card li:last-child {
+  border-bottom: none;
+}
+.error {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.15);
+  padding: 14px;
+  border-radius: 12px;
+}
+.hidden {
+  display: none;
+}
+.table-wrapper {
+  overflow-x: auto;
+}
+.management table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+.management th,
+.management td {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 10px;
+  text-align: left;
+}
+.management th {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 0.85rem;
+}
+.management td.actions {
+  white-space: nowrap;
+  display: flex;
+  gap: 10px;
+}
+.btn.small {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+.btn.ghost.small {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.edit-section {
+  margin-top: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+@media (max-width: 700px) {
+  .features {
+    flex-direction: column;
+  }
+  .cta-row .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}

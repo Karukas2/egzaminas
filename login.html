@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Prisijungimas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Prisijungimas</h1>
+        <p class="tag">Prisijunkite prie savo paskyros</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="auth">
+        <h3>Prisijungimas</h3>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginIdentifier">Vartotojas arba el. paštas</label>
+            <input
+              id="loginIdentifier"
+              name="identifier"
+              type="text"
+              required
+              placeholder="Vartotojas arba el. paštas"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Slaptažodis</label>
+            <input
+              id="loginPassword"
+              name="password"
+              type="password"
+              required
+              placeholder="Slaptažodis"
+            />
+          </div>
+
+          <div id="loginErrors" class="error"></div>
+          <div id="loginSuccess" class="success"></div>
+
+          <button class="btn" type="submit">Prisijungti</button>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <p>© 2026 Patiekalu API</p>
+      </footer>
+    </main>
+
+    <script src="login.js"></script>
+  </body>
+</html>

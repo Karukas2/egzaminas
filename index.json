@@ -1,0 +1,40 @@
+{
+    "adminInterface": {
+        "navigation": [
+            {
+                "id": "dashboard",
+                "label": "Pagrindinis",
+                "icon": "home",
+                "path": "/dashboard"
+            },
+            {
+                "id": "users",
+                "label": "Vartotojai",
+                "icon": "users",
+                "path": "/users"
+            },
+            {
+                "id": "settings",
+                "label": "Nustatymai",
+                "icon": "settings",
+                "path": "/settings"
+            },
+            {
+                "id": "reports",
+                "label": "Ataskaitos",
+                "icon": "chart",
+                "path": "/reports"
+            }
+        ],
+        "permissions": [
+            "view_dashboard",
+            "manage_users",
+            "edit_settings",
+            "view_reports"
+        ],
+        "theme": {
+            "primaryColor": "#1976d2",
+            "secondaryColor": "#424242"
+        }
+    }
+}
